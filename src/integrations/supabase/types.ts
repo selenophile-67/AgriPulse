@@ -14,7 +14,66 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      farm_tasks: {
+        Row: {
+          completed: boolean
+          created_at: string
+          due_date: string
+          id: string
+          plot: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean
+          created_at?: string
+          due_date?: string
+          id?: string
+          plot?: string
+          title: string
+          user_id?: string
+        }
+        Update: {
+          completed?: boolean
+          created_at?: string
+          due_date?: string
+          id?: string
+          plot?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      farms: {
+        Row: {
+          area: number
+          created_at: string
+          crop: string
+          id: string
+          location: string
+          name: string
+          user_id: string
+        }
+        Insert: {
+          area?: number
+          created_at?: string
+          crop?: string
+          id?: string
+          location?: string
+          name: string
+          user_id?: string
+        }
+        Update: {
+          area?: number
+          created_at?: string
+          crop?: string
+          id?: string
+          location?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

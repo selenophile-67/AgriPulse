@@ -1,0 +1,10 @@
+CREATE TABLE public.farms (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL DEFAULT auth.uid(), name text NOT NULL, location text NOT NULL DEFAULT 'Odisha, India', area numeric NOT NULL DEFAULT 1 CHECK (area > 0), crop text NOT NULL DEFAULT 'Rice', created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.farms TO authenticated;
+GRANT ALL ON public.farms TO service_role;
+ALTER TABLE public.farms ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Owners manage farms" ON public.farms FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TABLE public.farm_tasks (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL DEFAULT auth.uid(), title text NOT NULL, plot text NOT NULL DEFAULT 'North field', due_date date NOT NULL DEFAULT CURRENT_DATE, completed boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.farm_tasks TO authenticated;
+GRANT ALL ON public.farm_tasks TO service_role;
+ALTER TABLE public.farm_tasks ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Owners manage tasks" ON public.farm_tasks FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
