@@ -10,11 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgribotRouteImport } from './routes/agribot'
+import { Route as AiAgricultureRouteImport } from './routes/ai-agriculture'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FarmManagementRouteImport } from './routes/farm-management'
+import { Route as HomeRouteImport } from './routes/home'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as RecommendationsRouteImport } from './routes/recommendations'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as RoboticsRouteImport } from './routes/robotics'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SmartIotRouteImport } from './routes/smart-iot'
+import { Route as SustainabilityRouteImport } from './routes/sustainability'
+import { Route as WeatherRouteImport } from './routes/weather'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgribotRoute = AgribotRouteImport.update({
+  id: '/agribot',
+  path: '/agribot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiAgricultureRoute = AiAgricultureRouteImport.update({
+  id: '/ai-agriculture',
+  path: '/ai-agriculture',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -22,31 +44,172 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FarmManagementRoute = FarmManagementRouteImport.update({
+  id: '/farm-management',
+  path: '/farm-management',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecommendationsRoute = RecommendationsRouteImport.update({
+  id: '/recommendations',
+  path: '/recommendations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoboticsRoute = RoboticsRouteImport.update({
+  id: '/robotics',
+  path: '/robotics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SmartIotRoute = SmartIotRouteImport.update({
+  id: '/smart-iot',
+  path: '/smart-iot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SustainabilityRoute = SustainabilityRouteImport.update({
+  id: '/sustainability',
+  path: '/sustainability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeatherRoute = WeatherRouteImport.update({
+  id: '/weather',
+  path: '/weather',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agribot': typeof AgribotRoute
+  '/ai-agriculture': typeof AiAgricultureRoute
   '/dashboard': typeof DashboardRoute
+  '/farm-management': typeof FarmManagementRoute
+  '/home': typeof HomeRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/recommendations': typeof RecommendationsRoute
+  '/resources': typeof ResourcesRoute
+  '/robotics': typeof RoboticsRoute
+  '/settings': typeof SettingsRoute
+  '/smart-iot': typeof SmartIotRoute
+  '/sustainability': typeof SustainabilityRoute
+  '/weather': typeof WeatherRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agribot': typeof AgribotRoute
+  '/ai-agriculture': typeof AiAgricultureRoute
   '/dashboard': typeof DashboardRoute
+  '/farm-management': typeof FarmManagementRoute
+  '/home': typeof HomeRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/recommendations': typeof RecommendationsRoute
+  '/resources': typeof ResourcesRoute
+  '/robotics': typeof RoboticsRoute
+  '/settings': typeof SettingsRoute
+  '/smart-iot': typeof SmartIotRoute
+  '/sustainability': typeof SustainabilityRoute
+  '/weather': typeof WeatherRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agribot': typeof AgribotRoute
+  '/ai-agriculture': typeof AiAgricultureRoute
   '/dashboard': typeof DashboardRoute
+  '/farm-management': typeof FarmManagementRoute
+  '/home': typeof HomeRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/recommendations': typeof RecommendationsRoute
+  '/resources': typeof ResourcesRoute
+  '/robotics': typeof RoboticsRoute
+  '/settings': typeof SettingsRoute
+  '/smart-iot': typeof SmartIotRoute
+  '/sustainability': typeof SustainabilityRoute
+  '/weather': typeof WeatherRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard'
+  fullPaths:
+    | '/'
+    | '/agribot'
+    | '/ai-agriculture'
+    | '/dashboard'
+    | '/farm-management'
+    | '/home'
+    | '/marketplace'
+    | '/recommendations'
+    | '/resources'
+    | '/robotics'
+    | '/settings'
+    | '/smart-iot'
+    | '/sustainability'
+    | '/weather'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard'
-  id: '__root__' | '/' | '/dashboard'
+  to:
+    | '/'
+    | '/agribot'
+    | '/ai-agriculture'
+    | '/dashboard'
+    | '/farm-management'
+    | '/home'
+    | '/marketplace'
+    | '/recommendations'
+    | '/resources'
+    | '/robotics'
+    | '/settings'
+    | '/smart-iot'
+    | '/sustainability'
+    | '/weather'
+  id:
+    | '__root__'
+    | '/'
+    | '/agribot'
+    | '/ai-agriculture'
+    | '/dashboard'
+    | '/farm-management'
+    | '/home'
+    | '/marketplace'
+    | '/recommendations'
+    | '/resources'
+    | '/robotics'
+    | '/settings'
+    | '/smart-iot'
+    | '/sustainability'
+    | '/weather'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgribotRoute: typeof AgribotRoute
+  AiAgricultureRoute: typeof AiAgricultureRoute
   DashboardRoute: typeof DashboardRoute
+  FarmManagementRoute: typeof FarmManagementRoute
+  HomeRoute: typeof HomeRoute
+  MarketplaceRoute: typeof MarketplaceRoute
+  RecommendationsRoute: typeof RecommendationsRoute
+  ResourcesRoute: typeof ResourcesRoute
+  RoboticsRoute: typeof RoboticsRoute
+  SettingsRoute: typeof SettingsRoute
+  SmartIotRoute: typeof SmartIotRoute
+  SustainabilityRoute: typeof SustainabilityRoute
+  WeatherRoute: typeof WeatherRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +221,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agribot': {
+      id: '/agribot'
+      path: '/agribot'
+      fullPath: '/agribot'
+      preLoaderRoute: typeof AgribotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-agriculture': {
+      id: '/ai-agriculture'
+      path: '/ai-agriculture'
+      fullPath: '/ai-agriculture'
+      preLoaderRoute: typeof AiAgricultureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -65,12 +242,94 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/farm-management': {
+      id: '/farm-management'
+      path: '/farm-management'
+      fullPath: '/farm-management'
+      preLoaderRoute: typeof FarmManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recommendations': {
+      id: '/recommendations'
+      path: '/recommendations'
+      fullPath: '/recommendations'
+      preLoaderRoute: typeof RecommendationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robotics': {
+      id: '/robotics'
+      path: '/robotics'
+      fullPath: '/robotics'
+      preLoaderRoute: typeof RoboticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/smart-iot': {
+      id: '/smart-iot'
+      path: '/smart-iot'
+      fullPath: '/smart-iot'
+      preLoaderRoute: typeof SmartIotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sustainability': {
+      id: '/sustainability'
+      path: '/sustainability'
+      fullPath: '/sustainability'
+      preLoaderRoute: typeof SustainabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/weather': {
+      id: '/weather'
+      path: '/weather'
+      fullPath: '/weather'
+      preLoaderRoute: typeof WeatherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgribotRoute: AgribotRoute,
+  AiAgricultureRoute: AiAgricultureRoute,
   DashboardRoute: DashboardRoute,
+  FarmManagementRoute: FarmManagementRoute,
+  HomeRoute: HomeRoute,
+  MarketplaceRoute: MarketplaceRoute,
+  RecommendationsRoute: RecommendationsRoute,
+  ResourcesRoute: ResourcesRoute,
+  RoboticsRoute: RoboticsRoute,
+  SettingsRoute: SettingsRoute,
+  SmartIotRoute: SmartIotRoute,
+  SustainabilityRoute: SustainabilityRoute,
+  WeatherRoute: WeatherRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
