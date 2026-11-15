@@ -33,3 +33,4 @@ use the editor.
 - Keep shared farm navigation and the farm context in reusable components with separate TanStack content routes; this keeps navigation typed and farm selection consistent.
 - Keep agricultural calculation rules in a pure library with tests; label heuristic outputs as demonstrations rather than trained model predictions.
 - Persist signed-in farm records and tasks through the generated browser client with owner-scoped policies; anonymous exploration uses session-only simulation state.
+- Keep interactive IoT controls in a dedicated workspace and threshold transitions in the pure agriculture library; this makes climate rules independently testable.
