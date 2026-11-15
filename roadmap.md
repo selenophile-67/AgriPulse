@@ -1,4 +1,5 @@
 # AgriPulse roadmap
+- [ ] Continue building: resolve preview errors, complete interactive climate and irrigation controls, and verify saved farm/task flows
 - [ ] Farm dashboard, navigation, interactive charts and simulated IoT controls
 - [ ] Crop recommendations, yield and finance calculators, image-analysis demonstration
 - [ ] Saved farm records, task planner and account sign-in
