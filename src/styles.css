@@ -228,6 +228,15 @@ button,a { touch-action: manipulation; }
 .robot-field { height: 260px; position: relative; overflow: hidden; background: repeating-linear-gradient(0deg,var(--secondary) 0,var(--secondary) 22px,var(--primary) 23px,var(--primary) 26px); border-radius: 7px; }
 .robot { position: absolute; left: 10%; top: 18%; color: var(--primary-foreground); background: var(--forest); padding: 8px; border-radius: 6px; }
 .robot.running { animation: farming 12s linear infinite; }
+.sensor-progress { width: 100%; height: 10px; accent-color: var(--primary); }
+.greenhouse-scene { min-height: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: var(--secondary); color: var(--primary); border-radius: 6px; }
+.fan-active { animation: fan-spin 2s linear infinite; }
+@keyframes fan-spin { to { transform: rotate(360deg); } }
+.field, .task-row > div { min-width: 0; }
+.task-row { flex-wrap: wrap; }
+.task-row > div { overflow-wrap: anywhere; }
+.status-pill { max-width: 100%; white-space: normal; }
+.content h1, .content h2, .content h3 { overflow-wrap: anywhere; }
 @keyframes farming { 0%{left:10%;top:18%} 35%{left:80%;top:18%} 50%{left:80%;top:60%} 85%{left:10%;top:60%} 100%{left:10%;top:18%} }
 .chat-bubble { padding: 15px 18px; border-radius: 7px; background: var(--muted); max-width: 85%; line-height: 1.8; }
 .chat-bubble.user { margin-left: auto; background: var(--secondary); }
