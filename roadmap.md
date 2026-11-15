@@ -1,8 +1,11 @@
 # AgriPulse roadmap
-- [ ] Farm dashboard, navigation, interactive charts and simulated IoT controls
-- [ ] Crop recommendations, yield and finance calculators, image-analysis demonstration
-- [ ] Saved farm records, task planner and account sign-in
-- [ ] Weather API and official agricultural resource links
-- [ ] Robotics and sustainability simulations, marketplace demonstration
-- [ ] Verify core flows and mobile layout
-- [ ] Future integration: trained agricultural vision/yield models, real devices, verified marketplace catalog, full multilingual support and offline PWA
+- [x] Resolve preview errors and expand interactive irrigation, greenhouse controls and soil sample history
+- [x] Farm dashboard, navigation, interactive charts and simulated IoT controls
+- [x] Crop recommendations, yield and finance calculators, image-analysis demonstration
+- [x] Implement owner-scoped farm records, task planner and email/social account sign-in
+- [x] Weather API page and official agricultural resource links
+- [x] Robotics and sustainability simulations, marketplace demonstration
+- [x] Verify irrigation thresholds, greenhouse automation, guest farm/task flows, yield calculation, assistant, all content pages and mobile navigation; eight tests pass
+- [ ] Verify signed-in farm/task persistence — blocked until an account is created and confirmed; no auth users exist
+- [ ] Connect real devices and trained agricultural vision/yield models — needs device endpoints and trained model services
+- [ ] Replace demo marketplace with verified products — needs genuine supplier/catalog data

@@ -1,4 +1,10 @@
 export function irrigationNeeded(moisture: number, minimum = 30) { return moisture < minimum; }
+export function irrigationPumpState(moisture: number, minimum: number, maximum: number, running: boolean) {
+  if (moisture < minimum) return true;
+  if (moisture >= maximum) return false;
+  return running;
+}
+export function greenhouseFanState(temperature: number, threshold: number) { return temperature > threshold; }
 export function soilClassification(ph: number) { return ph < 6.5 ? 'Acidic' : ph > 7.5 ? 'Alkaline' : 'Neutral'; }
 export function predictYield(crop: string, area: number, ph: number, nitrogen: number, rainfall: number) {
   const baseline = ({Rice: 2.2, Wheat: 1.8, Maize: 2.6, Tomato: 9.5} as Record<string, number>)[crop] ?? 2;
