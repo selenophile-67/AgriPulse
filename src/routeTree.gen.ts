@@ -22,6 +22,7 @@ import { Route as RoboticsRouteImport } from './routes/robotics'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SmartIotRouteImport } from './routes/smart-iot'
 import { Route as SustainabilityRouteImport } from './routes/sustainability'
+import { Route as TranslatorRouteImport } from './routes/translator'
 import { Route as WeatherRouteImport } from './routes/weather'
 
 const IndexRoute = IndexRouteImport.update({
@@ -89,6 +90,11 @@ const SustainabilityRoute = SustainabilityRouteImport.update({
   path: '/sustainability',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TranslatorRoute = TranslatorRouteImport.update({
+  id: '/translator',
+  path: '/translator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WeatherRoute = WeatherRouteImport.update({
   id: '/weather',
   path: '/weather',
@@ -109,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/smart-iot': typeof SmartIotRoute
   '/sustainability': typeof SustainabilityRoute
+  '/translator': typeof TranslatorRoute
   '/weather': typeof WeatherRoute
 }
 export interface FileRoutesByTo {
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/smart-iot': typeof SmartIotRoute
   '/sustainability': typeof SustainabilityRoute
+  '/translator': typeof TranslatorRoute
   '/weather': typeof WeatherRoute
 }
 export interface FileRoutesById {
@@ -142,6 +150,7 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/smart-iot': typeof SmartIotRoute
   '/sustainability': typeof SustainabilityRoute
+  '/translator': typeof TranslatorRoute
   '/weather': typeof WeatherRoute
 }
 export interface FileRouteTypes {
@@ -160,6 +169,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/smart-iot'
     | '/sustainability'
+    | '/translator'
     | '/weather'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -176,6 +186,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/smart-iot'
     | '/sustainability'
+    | '/translator'
     | '/weather'
   id:
     | '__root__'
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/smart-iot'
     | '/sustainability'
+    | '/translator'
     | '/weather'
   fileRoutesById: FileRoutesById
 }
@@ -209,6 +221,7 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   SmartIotRoute: typeof SmartIotRoute
   SustainabilityRoute: typeof SustainabilityRoute
+  TranslatorRoute: typeof TranslatorRoute
   WeatherRoute: typeof WeatherRoute
 }
 
@@ -305,6 +318,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SustainabilityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/translator': {
+      id: '/translator'
+      path: '/translator'
+      fullPath: '/translator'
+      preLoaderRoute: typeof TranslatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/weather': {
       id: '/weather'
       path: '/weather'
@@ -329,6 +349,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   SmartIotRoute: SmartIotRoute,
   SustainabilityRoute: SustainabilityRoute,
+  TranslatorRoute: TranslatorRoute,
   WeatherRoute: WeatherRoute,
 }
 export const routeTree = rootRouteImport
