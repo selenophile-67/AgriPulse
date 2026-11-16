@@ -34,3 +34,4 @@ use the editor.
 - Keep agricultural calculation rules in a pure library with tests; label heuristic outputs as demonstrations rather than trained model predictions.
 - Persist signed-in farm records and tasks through the generated browser client with owner-scoped policies; anonymous exploration uses session-only simulation state.
 - Keep interactive IoT controls in a dedicated workspace and threshold transitions in the pure agriculture library; this makes climate rules independently testable.
+- Keep translator language coverage and validation in a shared pure module and AI Gateway calls inside a server function; this prevents client secret exposure and unsupported language requests.
