@@ -1,5 +1,5 @@
 # AgriPulse roadmap
-- [ ] Add and verify AI Gateway text translator for English and all 22 scheduled Indian languages
+- [x] Add AI Gateway translator for English and all 22 scheduled Indian languages; verify English↔Hindi model calls, language coverage, swap, download, clear and mobile layout
 - [x] Resolve preview errors and expand interactive irrigation, greenhouse controls and soil sample history
 - [x] Farm dashboard, navigation, interactive charts and simulated IoT controls
 - [x] Crop recommendations, yield and finance calculators, image-analysis demonstration
