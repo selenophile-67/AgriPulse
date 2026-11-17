@@ -1,166 +1,436 @@
-AgriPulse 🌱
-Smart Farming. Smarter Future.
+# 🌱 AgriPulse – Smart Farming, Smarter Future
 
-AgriPulse is a smart agriculture web application that brings farm management, IoT-style monitoring, AI-assisted agricultural tools, weather intelligence, crop recommendations, sustainability simulations, and agricultural resources into one interface.
+**An AI-powered Smart Agriculture Platform combining IoT, Artificial Intelligence, Machine Learning, Robotics, and Sustainable Farming Technologies.**
 
-The project is designed around practical farm workflows, with an initial focus on farms and agricultural resources in Odisha, India. It includes interactive demonstrations for selected smart-farming technologies. Real hardware and trained agricultural ML models are not connected in the current version unless separately configured.
+<p align="center">
+  <img src="https://img.shields.io/badge/AgriTech-Smart%20Farming-238B45?style=for-the-badge" alt="AgriTech">
+  <img src="https://img.shields.io/badge/AI-Powered-blue?style=for-the-badge" alt="AI Powered">
+  <img src="https://img.shields.io/badge/IoT-Enabled-orange?style=for-the-badge" alt="IoT">
+  <img src="https://img.shields.io/badge/Sustainability-Eco--Friendly-green?style=for-the-badge" alt="Sustainability">
+</p>
 
-Live application: https://agri-pulse-smart-farming.lovable.app
-Table of Contents
-- Overview
-- Features
-- Application Pages
-- Technology Stack
-- Getting Started
-- Environment Variables
-- Available Scripts
-- Data and Demo Behaviour
-- Current Limitations and Future Work
-- Project Structure
-- Testing
-- Contributing
-- Acknowledgements
-- License
-Overview
-Agriculture increasingly benefits from connected sensors, data analysis, automation, and sustainable production methods. AgriPulse provides a unified interface for exploring these capabilities.
+## 🌐 Live Demo
 
-The application currently brings together:
-- Farm and task management.
-- Simulated smart irrigation, soil-health, and greenhouse controls.
-- Crop image-analysis demonstrations and yield estimation tools.
-- Soil-based crop recommendations and farm-profit calculations.
-- Weather information and agricultural resource links.
-- Robotics and sustainability demonstrations.
-- A multilingual AI-assisted translator.
-- An agricultural marketplace demonstration.
-AgriPulse is intended as an extensible foundation. Its architecture can be expanded to connect physical IoT devices, production-grade machine-learning models, and verified agricultural data services.
-Features
-1. Farm Dashboard
-- Farm overview and farm selector.
-- Farm summary and agricultural indicators.
-- Interactive charts and dashboard visualizations.
-- Daily farm task overview.
-- Notification panel with demonstration alerts.
-2. Smart IoT Workspace
-The Smart IoT area contains three workspaces:
+**Explore AgriPulse:** https://agri-pulse-smart-farming.lovable.app
 
-Smart irrigation
-- Soil-moisture value and configurable minimum/maximum thresholds.
-- Manual pump controls.
-- Automatic irrigation mode.
-- Irrigation event history for the current session.
-- Simulated tank and sensor indicators.
-Soil health
-- Soil pH classification.
-- Nitrogen, phosphorus, and potassium (NPK) readings.
-- Soil sample entry and history.
-Greenhouse
-- Temperature and humidity readings.
-- Configurable temperature threshold.
-- Automatic or manual fan control.
-Hardware status: The current IoT workspace uses simulated readings and controls. It does not communicate with a physical ESP32, Arduino, LoRa network, pump, or sensor in this version.
+---
 
-3. AI Agriculture
-- Crop image-analysis demonstration.
-- Crop-yield estimation using entered agricultural parameters.
-- Agricultural analysis interface for exploring crop conditions.
-Model status: Image analysis and yield estimates should be treated as demonstrations, not as validated diagnoses or guaranteed harvest forecasts. A trained crop-disease model and a validated regional yield model require separate model development, deployment, and evaluation.
+## 📖 About the Project
 
-4. Crop Recommendations
-- Soil-based crop recommendations.
-- Crop suitability guidance using agricultural inputs.
-- Fertilizer and soil-management guidance.
-Recommendations are indicative and should be checked against local soil-test results and advice from qualified agricultural experts.
-5. Farm Management
-- Add and manage farm records.
-- Manage farm tasks and due dates.
-- Mark tasks as complete.
-- Review cultivation profitability using the available calculator.
-When signed in and correctly configured, farm and task records are stored through Supabase. Guest-mode records are maintained in the current application session and should not be considered permanent storage.
-6. Weather Intelligence
-- Weather information page.
-- Forecast-oriented agricultural context.
-- Weather-related information for farm planning.
-Weather availability depends on the configured application services and API connectivity.
-7. AgriBot Assistant
-An agricultural guidance interface for asking farming-related questions and exploring practical recommendations.
+**AgriPulse** is an intelligent agriculture technology platform designed to transform traditional farming into smarter, more efficient, and sustainable agriculture.
 
-AI-generated guidance should be independently verified, particularly before making decisions about crop treatment, pesticide use, irrigation, or fertilizer application.
-8. Indian Language Translator
-- Translation interface for English and Indian languages.
-- AI Gateway integration.
-- Language selection and translation workflow.
-- Translation utility controls.
-Machine translations can contain errors. Verify important agricultural, financial, and safety-related instructions before acting on them.
-9. Robotics Demonstrations
-The robotics area provides interfaces and simulations for exploring agricultural automation, including seeding, weeding, and cold-storage concepts.
+The platform combines modern technologies such as Internet of Things (IoT), Artificial Intelligence (AI), Machine Learning (ML), Computer Vision, Robotics, and Environmental Monitoring to help farmers make better agricultural decisions.
 
-These are demonstrations; the current project does not directly operate physical agricultural robots or machinery.
-10. Sustainability Center
-Demonstration modules cover:
-- Biogas and farm-waste utilization.
-- Hydroponics and aquaponics.
-- Soil-moisture retention and hydrogel experiments.
-These modules are intended to explain and explore sustainable agricultural concepts. They are not connected to physical digesters, water systems, or experimental equipment.
-11. Marketplace and Agricultural Resources
-- Demonstration agricultural product listings and browsing.
-- Indian and Odisha agricultural resource links.
-- Government scheme and educational resource discovery.
-Marketplace listings are demonstrations and should not be interpreted as verified supplier offers or live inventory.
-Application Pages
-Page	Route	Purpose
-Farm Overview	/	Main dashboard
-Home / About	/home	AgriPulse introduction
-Smart IoT	/smart-iot	Irrigation, soil health, greenhouse
-AI Agriculture	/ai-agriculture	Image-analysis and yield demonstrations
-Robotics	/robotics	Agricultural robotics simulations
-Sustainability	/sustainability	Biogas, hydroponics, aquaponics, hydrogels
-AgriBot	/agribot	Agricultural assistant
-Translator	/translator	Indian language translation
-Weather	/weather	Weather intelligence
-Crop Recommendations	/recommendations	Crop and fertilizer guidance
-Farm Management	/farm-management	Farms, tasks, and profitability
-Marketplace	/marketplace	Agricultural product demonstration
-Resources	/resources	Agricultural schemes and resources
-Settings	/settings	Profile and authentication settings
+AgriPulse provides a centralized platform where users can monitor farm conditions, analyze soil health, explore crop recommendations, manage irrigation, estimate crop yields, and discover sustainable farming techniques.
 
+The primary goal is to improve agricultural productivity, reduce resource wastage, minimize crop losses, and encourage the adoption of modern agricultural technologies.
 
-Technology Stack
-Area	Technologies
-Frontend	React 19, TypeScript
-Application framework	TanStack Start, TanStack Router
-Build tool	Vite
-Styling	Tailwind CSS 4, custom CSS
-UI components	Radix UI, shadcn-style components
-Icons	Lucide React
-Charts	Recharts
-Forms and validation	React Hook Form, Zod
-Backend services	Supabase
-Authentication and data	Supabase Auth, Supabase client
-Database tooling	PostgreSQL, Drizzle ORM / Drizzle Kit
-AI integration	Lovable AI Gateway
-Testing	Vitest, Testing Library
-Code quality	ESLint, Prettier
+The platform is designed with Indian agriculture in mind, with an initial focus on relevant agricultural resources and farming conditions in Odisha.
 
+## 🎯 Project Objectives
 
-The repository includes a Bun lockfile. Bun is a convenient package manager for this project; npm can also be used.
-Getting Started
-Prerequisites
-Install the following:
-- Node.js (use a current version compatible with the installed Vite toolchain).
-- npm, or Bun.
-- A configured Supabase project for authentication and persistent farm/task records.
-1. Clone the repository
+- Promote smart and precision agriculture.
+- Reduce water wastage through intelligent irrigation.
+- Monitor soil health and nutrient levels.
+- Detect potential crop diseases using AI-based image analysis.
+- Predict agricultural productivity using machine learning.
+- Encourage renewable energy and sustainable farming.
+- Introduce robotics and automation into agricultural operations.
+- Help farmers make informed decisions using agricultural data.
+- Improve accessibility to agricultural information and resources.
+
+---
+
+# 🚀 Key Features
+
+## 1. 🌾 Smart Farming and IoT Monitoring
+
+AgriPulse provides an interactive Smart IoT workspace for monitoring important agricultural parameters.
+
+### 💧 Smart Irrigation System
+
+- Monitor soil moisture levels.
+- Configure minimum and maximum moisture thresholds.
+- Automatic and manual irrigation modes.
+- Control simulated water pump operations.
+- Monitor water tank levels.
+- View irrigation history.
+- Receive low-moisture alerts.
+- Estimate potential water savings.
+
+### 🧪 Soil Health Monitoring
+
+Monitor essential soil parameters:
+
+- Nitrogen (N)
+- Phosphorus (P)
+- Potassium (K)
+- Soil pH
+- Soil moisture
+- Soil temperature
+
+Additional capabilities:
+
+- Soil acidity and alkalinity classification.
+- Nutrient deficiency indicators.
+- Soil sample recording.
+- Historical soil readings.
+- Fertilizer and soil-management recommendations.
+
+### 🌡️ Greenhouse Climate Control
+
+- Temperature monitoring.
+- Humidity monitoring.
+- Configurable environmental thresholds.
+- Automatic and manual fan controls.
+- Greenhouse condition visualization.
+- Climate monitoring indicators.
+
+**Hardware Integration Roadmap:** ESP32, Arduino, LoRa modules, soil moisture sensors, NPK sensors, pH sensors, temperature sensors, humidity sensors, and water pumps.
+
+---
+
+## 2. 🤖 AI and Machine Learning Agriculture
+
+### 🌿 AI Crop Disease Detection
+
+An AI-assisted crop image analysis interface designed to help identify possible crop diseases and plant health problems.
+
+Potential applications include:
+
+- Leaf blight detection.
+- Rust identification.
+- Leaf spot analysis.
+- Powdery mildew identification.
+- Pest damage analysis.
+- Nutrient deficiency symptoms.
+
+**Workflow:**
+
+1. Upload a crop or leaf photograph.
+2. Select the crop type where applicable.
+3. Submit the image for analysis.
+4. View the analysis result.
+5. Explore possible symptoms and preventive recommendations.
+
+### 📊 Crop Yield Prediction
+
+An agricultural yield estimation tool that considers parameters such as:
+
+- Crop type.
+- Farm area.
+- Soil type.
+- Soil pH.
+- NPK levels.
+- Temperature.
+- Rainfall.
+- Irrigation conditions.
+- Fertilizer usage.
+
+The objective is to estimate potential crop productivity and identify factors that may influence agricultural output.
+
+### 🍎 Fruit and Vegetable Quality Analysis
+
+Explore computer vision-based produce classification using:
+
+- Color.
+- Size.
+- Shape.
+- Ripeness.
+- Surface defects.
+- Visible damage.
+
+Potential classifications include unripe, ripe, overripe, and damaged produce.
+
+---
+
+## 3. 🚜 Agricultural Robotics and Automation
+
+AgriPulse includes interactive demonstrations of modern agricultural machinery and automation concepts.
+
+### 🌱 Automated Seeder
+
+- Seed spacing configuration.
+- Planting depth configuration.
+- Seed distribution monitoring.
+- Field coverage visualization.
+- Machine operation status.
+
+### 🤖 Robotic Weeder
+
+- Weed detection concepts.
+- Crop and weed differentiation.
+- Field navigation visualization.
+- Weed removal simulation.
+- Battery and operating status.
+
+### ❄️ Solar-Powered Cold Storage
+
+- Temperature monitoring.
+- Humidity monitoring.
+- Produce inventory management.
+- Storage condition alerts.
+- Solar battery monitoring.
+- Energy consumption visualization.
+
+---
+
+## 4. ♻️ Sustainable and Eco-Friendly Agriculture
+
+### 🔋 Biogas Plant Management
+
+Explore how agricultural waste can be converted into renewable energy.
+
+Features include:
+
+- Organic waste input tracking.
+- Digester condition monitoring concepts.
+- Biogas production estimation.
+- Organic slurry tracking.
+- Waste utilization visualization.
+
+**Process:**
+
+Organic Waste → Anaerobic Digestion → Biogas + Organic Fertilizer
+
+### 🌿 Hydroponics and Aquaponics
+
+Explore soil-free agricultural techniques.
+
+Monitor and visualize:
+
+- Water temperature.
+- pH levels.
+- Electrical conductivity.
+- Nutrient conditions.
+- Water circulation.
+- Plant growth.
+- Fish tank conditions for aquaponics.
+
+### 💧 Biodegradable Soil Hydrogel Experiments
+
+Explore soil moisture retention using biodegradable hydrogels.
+
+- Compare normal soil and hydrogel-treated soil.
+- Record soil moisture levels.
+- Track moisture retention over time.
+- Compare water consumption.
+- Monitor plant growth.
+- Visualize experimental results.
+
+---
+
+# 🌟 Additional Platform Features
+
+## 🧠 AgriBot – AI Agricultural Assistant
+
+An AI-assisted farming companion designed to help users explore agricultural questions.
+
+Users can ask about:
+
+- Crop selection.
+- Soil health.
+- Fertilizer management.
+- Irrigation practices.
+- Crop diseases.
+- Pest management.
+- Seasonal farming.
+- Organic farming.
+- Sustainable agricultural techniques.
+
+## 🌦️ Weather Intelligence
+
+Agricultural weather information to support farm planning.
+
+Potential features:
+
+- Temperature.
+- Humidity.
+- Rainfall.
+- Wind speed.
+- Weather forecasts.
+- Heavy rainfall alerts.
+- Drought warnings.
+- Extreme temperature alerts.
+
+## 🌱 Crop Recommendation System
+
+Provides crop suitability guidance based on:
+
+- Soil nitrogen.
+- Soil phosphorus.
+- Soil potassium.
+- Soil pH.
+- Temperature.
+- Humidity.
+- Rainfall.
+- Irrigation availability.
+
+## 🧴 Fertilizer Recommendation
+
+- Soil nutrient analysis.
+- Nutrient deficiency indicators.
+- Fertilizer management guidance.
+- Organic fertilizer alternatives.
+- Crop-specific recommendations.
+
+## 📅 Farm Management
+
+- Manage farm records.
+- Track cultivated areas.
+- Organize agricultural tasks.
+- Schedule irrigation and fertilizer activities.
+- Track sowing and harvesting schedules.
+- Monitor farm activities.
+
+## 💰 Farm Profit Calculator
+
+Track agricultural expenses such as:
+
+- Seeds.
+- Fertilizers.
+- Pesticides.
+- Labor.
+- Electricity.
+- Irrigation.
+- Transportation.
+- Equipment.
+
+Calculate estimated cultivation costs, revenue, profit or loss, and return on investment.
+
+## 🛒 Agricultural Marketplace
+
+Explore agricultural product categories, including:
+
+- Seeds.
+- Fertilizers.
+- Organic pesticides.
+- Irrigation equipment.
+- IoT sensors.
+- Agricultural machinery.
+- Greenhouse equipment.
+
+## 🇮🇳 Agricultural Resources
+
+A dedicated information section for exploring:
+
+- Indian agricultural schemes.
+- Government subsidies.
+- Crop insurance resources.
+- Agricultural loans.
+- Farming education.
+- Agricultural research.
+- Odisha-specific agricultural resources.
+
+## 🌐 Indian Language Translator
+
+An integrated translation interface designed to improve accessibility for users who prefer Indian languages.
+
+---
+
+# 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript |
+| Application Framework | TanStack Start |
+| Routing | TanStack Router |
+| Build Tool | Vite |
+| Styling | Tailwind CSS 4 |
+| UI Components | Radix UI |
+| Icons | Lucide React |
+| Charts | Recharts |
+| Forms | React Hook Form |
+| Validation | Zod |
+| Backend Services | Supabase |
+| Authentication | Supabase Auth |
+| Database | PostgreSQL |
+| ORM / Migrations | Drizzle ORM, Drizzle Kit |
+| AI Integration | Lovable AI Gateway |
+| Testing | Vitest, Testing Library |
+| Code Quality | ESLint, Prettier |
+
+### Future Hardware and AI Integrations
+
+| Technology | Purpose |
+|---|---|
+| ESP32 | IoT sensor connectivity |
+| Arduino | Hardware automation |
+| LoRa | Long-range wireless communication |
+| MQTT | IoT messaging |
+| TensorFlow / PyTorch | Machine learning |
+| OpenCV | Computer vision |
+| YOLO | Object detection |
+| Scikit-learn | Predictive analytics |
+
+---
+
+# 📂 Application Pages
+
+| Page | Route | Description |
+|---|---|---|
+| Farm Dashboard | `/` | Main agricultural dashboard |
+| Home | `/home` | Introduction to AgriPulse |
+| Smart IoT | `/smart-iot` | Irrigation, soil health, greenhouse |
+| AI Agriculture | `/ai-agriculture` | Crop analysis and yield estimation |
+| Robotics | `/robotics` | Agricultural robotics demonstrations |
+| Sustainability | `/sustainability` | Sustainable farming technologies |
+| AgriBot | `/agribot` | AI agricultural assistant |
+| Translator | `/translator` | Indian language translation |
+| Weather | `/weather` | Weather intelligence |
+| Recommendations | `/recommendations` | Crop and fertilizer recommendations |
+| Farm Management | `/farm-management` | Farm records and tasks |
+| Marketplace | `/marketplace` | Agricultural marketplace |
+| Resources | `/resources` | Agricultural information |
+| Settings | `/settings` | User profile and settings |
+
+---
+
+# ⚙️ Installation and Setup
+
+Follow these steps to run AgriPulse locally.
+
+## Prerequisites
+
+Make sure you have installed:
+
+- [Node.js](https://nodejs.org/)
+- npm or [Bun](https://bun.sh/)
+- A Supabase account for authentication and database functionality.
+
+## 1. Clone the Repository
+
+```bash
 git clone <your-repository-url>
+```
+
+Navigate into the project directory:
+
+```bash
 cd AgriPulse-main
-Replace <your-repository-url> with the URL of your Git repository.
-2. Install dependencies
+```
+
+## 2. Install Dependencies
+
 Using npm:
+
+```bash
 npm install
+```
+
 Or using Bun:
+
+```bash
 bun install
-3. Configure environment variables
-Create a .env file in the project root. Add the Supabase values for your own project:
+```
+
+## 3. Configure Environment Variables
+
+Create a `.env` file in the root directory.
+
+Add your Supabase configuration:
+
+```env
 SUPABASE_PROJECT_ID=your_supabase_project_id
 SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
 SUPABASE_URL=https://your-project.supabase.co
@@ -168,134 +438,249 @@ SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_PROJECT_ID=your_supabase_project_id
 VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
 VITE_SUPABASE_URL=https://your-project.supabase.co
-Use the values from your Supabase project settings. Do not commit private credentials or secret keys to source control. Only use a publishable/appropriate client key in browser-exposed variables; never expose a Supabase service-role key in frontend code.
+```
 
-The application expects Supabase configuration when the Supabase client is initialized. Without valid configuration, authentication and database-backed features will not work.
-4. Set up the database
-The repository contains a Drizzle migration for the farm and farm-task tables:
-drizzle/migrations/0000_agripulse_farms_and_tasks.sql
-Apply the migration to the Supabase PostgreSQL database using your preferred database migration workflow. The migration creates:
-- farms
-- farm_tasks
-Both tables use owner-scoped Row Level Security policies for authenticated users.
+For database migrations using Drizzle Kit, configure:
 
-The Drizzle configuration uses LOVABLE_DB_MIGRATION_URL when running Drizzle Kit commands. Configure it locally if you intend to use Drizzle Kit directly:
+```env
 LOVABLE_DB_MIGRATION_URL=your_database_connection_url
-Keep database connection strings private and out of version control.
-5. Start the development server
+```
+
+**Important:** Replace the placeholder values with your own Supabase credentials.
+
+Never upload private credentials, service-role keys, or database passwords to GitHub.
+
+## 4. Database Setup
+
+The project includes a database migration:
+
+`drizzle/migrations/0000_agripulse_farms_and_tasks.sql`
+
+Apply the migration to your Supabase PostgreSQL database.
+
+It creates the following tables:
+
+- `farms`
+- `farm_tasks`
+
+The migration also includes owner-scoped Row Level Security policies for authenticated users.
+
+## 5. Start the Development Server
+
 Using npm:
+
+```bash
 npm run dev
+```
+
 Or using Bun:
+
+```bash
 bun run dev
-Open the local URL printed by Vite in your terminal.
-6. Create a production build
+```
+
+Open the local URL displayed in your terminal.
+
+## 6. Build for Production
+
+```bash
 npm run build
-To preview the production build locally:
+```
+
+To preview the production build:
+
+```bash
 npm run preview
-Environment Variables
-Variable	Purpose
-SUPABASE_PROJECT_ID	Supabase project identifier used by server-side configuration
-SUPABASE_PUBLISHABLE_KEY	Supabase publishable key
-SUPABASE_URL	Supabase project URL
-VITE_SUPABASE_PROJECT_ID	Project identifier exposed to the Vite client build
-VITE_SUPABASE_PUBLISHABLE_KEY	Publishable key exposed to the Vite client build
-VITE_SUPABASE_URL	Supabase URL exposed to the Vite client build
-LOVABLE_DB_MIGRATION_URL	Optional database connection URL for Drizzle Kit migrations
+```
 
+---
 
-Do not publish .env files or credentials. Use your hosting provider's secret/environment-variable settings for deployments.
-Available Scripts
-Command	Description
-npm run dev	Start the local development server
-npm run build	Create a production build
-npm run build:dev	Create a development-mode build
-npm run preview	Preview the production build
-npm run lint	Run ESLint
-npm run format	Format project files with Prettier
-npm run test	Run the test suite once
-npm run test:watch	Run tests in watch mode
+# 📜 Available Scripts
 
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Create production build |
+| `npm run build:dev` | Create development-mode build |
+| `npm run preview` | Preview production build |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Format source files |
+| `npm run test` | Run automated tests |
+| `npm run test:watch` | Run tests in watch mode |
 
-Data and Demo Behaviour
-AgriPulse combines working application interactions with demonstration data and simulated technology modules.
-Component	Current behaviour
-Farm and task management	Guest session state; Supabase-backed records for authenticated users when configured
-Irrigation	Interactive simulated moisture, thresholds, pump state, and session history
-Soil health	Editable/demo readings and sample history
-Greenhouse	Simulated temperature, humidity, and fan controls
-Crop recommendations	Rule-based recommendations from entered parameters
-Yield estimation	Illustrative calculation; not a validated production ML model
-Crop image analysis	Demonstration workflow; not a certified crop diagnosis
-Robotics	Simulation/interface only
-Sustainability	Educational and interactive demonstrations
-Marketplace	Demonstration listings
-Translation	AI Gateway integration; availability depends on service configuration
-Weather	Depends on the configured weather service/API
+---
 
+# 📊 Current Implementation Status
 
-Always distinguish simulated or manually entered readings from measurements collected by real devices. Do not use demonstration outputs as the sole basis for high-impact farming decisions.
-Current Limitations and Future Work
-The project roadmap identifies the following work as future integration or verification tasks:
-- Verify persistent farm/task behaviour with a configured and confirmed user account.
-- Connect real IoT devices and sensor endpoints.
-- Integrate trained and evaluated crop-disease computer-vision models.
-- Integrate validated crop-yield prediction models using suitable regional datasets.
-- Replace demonstration marketplace listings with verified products and supplier data.
-Potential future enhancements include:
-- ESP32/Arduino connectivity through MQTT or HTTP.
-- LoRa sensor networks for remote plots.
-- Live NPK, pH, moisture, and greenhouse sensors.
-- Production-grade AI crop and pest detection.
-- Satellite/drone crop-health analysis.
-- Verified market-price and weather feeds.
-- Voice-based multilingual agricultural assistance.
-- Offline-first Progressive Web App support.
-Project Structure
+AgriPulse combines interactive application features with simulated agricultural technology demonstrations.
+
+| Module | Current Status |
+|---|---|
+| Farm Dashboard | Interactive dashboard |
+| Farm Management | Farm and task management |
+| Smart Irrigation | Simulated IoT controls |
+| Soil Health | Editable demonstration readings |
+| Greenhouse Monitoring | Simulated monitoring and controls |
+| Crop Recommendations | Rule-based recommendations |
+| Crop Yield Prediction | Illustrative estimation |
+| Crop Disease Analysis | Demonstration workflow |
+| AgriBot | AI assistant integration |
+| Translator | AI Gateway integration |
+| Weather | Service-dependent |
+| Robotics | Interactive demonstrations |
+| Sustainability | Educational demonstrations |
+| Marketplace | Demonstration listings |
+| Agricultural Resources | Resource information and links |
+
+### Important Notes
+
+- IoT readings are simulated unless connected to actual hardware.
+- Crop disease analysis should not be treated as a validated diagnosis.
+- Yield estimates are not guaranteed harvest predictions.
+- Robotics modules do not directly operate physical machinery.
+- Marketplace listings are not verified live supplier inventory.
+- Weather and AI features depend on their respective external services.
+
+Always verify agricultural recommendations with soil-test results and qualified agricultural experts.
+
+---
+
+# 🔮 Future Enhancements
+
+AgriPulse is designed to be expanded with additional smart agriculture technologies.
+
+- [ ] Real-time ESP32 and Arduino integration.
+- [ ] LoRa-based wireless sensor networks.
+- [ ] Live soil NPK and pH monitoring.
+- [ ] Automated physical irrigation systems.
+- [ ] Trained CNN/YOLO crop disease detection.
+- [ ] Machine learning-based crop yield prediction.
+- [ ] AI-powered pest identification.
+- [ ] Agricultural drone monitoring.
+- [ ] Satellite-based crop health analysis.
+- [ ] Live agricultural market prices.
+- [ ] Voice-based multilingual farming assistant.
+- [ ] Offline-first Progressive Web App.
+- [ ] Real-time agricultural notifications.
+- [ ] Verified agricultural marketplace integration.
+
+---
+
+# 📁 Project Structure
+
+```text
 AgriPulse-main/
+│
 ├── drizzle/
-│   └── migrations/          # Database migrations
-├── public/                  # Public static assets
+│   └── migrations/
+│
+├── public/
+│
 ├── src/
-│   ├── assets/              # Images and visual assets
+│   ├── assets/
+│   │
 │   ├── components/
-│   │   ├── ui/              # Reusable UI components
+│   │   ├── ui/
 │   │   ├── dashboard.tsx
 │   │   ├── farm-context.tsx
 │   │   ├── farm-shell.tsx
 │   │   ├── farm-tools.tsx
 │   │   ├── smart-iot-workspace.tsx
 │   │   └── translator.tsx
+│   │
 │   ├── integrations/
-│   │   └── supabase/        # Supabase client and auth integration
-│   ├── lib/                 # Agricultural logic and utilities
-│   ├── routes/              # TanStack file-based routes
-│   ├── test/                # Automated tests
+│   │   └── supabase/
+│   │
+│   ├── lib/
+│   │
+│   ├── routes/
+│   │
+│   ├── test/
+│   │
 │   ├── router.tsx
 │   └── styles.css
+│
 ├── drizzle.config.ts
 ├── package.json
 ├── roadmap.md
 └── README.md
-Testing
-Run the automated tests with:
+```
+
+---
+
+# 🧪 Testing
+
+Run automated tests:
+
+```bash
 npm run test
-Run lint checks with:
+```
+
+Run code quality checks:
+
+```bash
 npm run lint
-The repository includes tests covering agricultural utility logic, routing, climate/irrigation behaviour, and translation-related functionality.
-Contributing
-Contributions and suggestions are welcome.
+```
+
+The repository includes tests for agricultural utility logic, routing, climate and irrigation behaviour, and translation-related functionality.
+
+---
+
+# 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome!
+
+To contribute:
+
 1. Fork the repository.
-2. Create a feature branch:
-   git checkout -b feature/your-feature-name
-3. Make your changes and add or update tests where appropriate.
-4. Run the test suite and lint checks.
-5. Commit your changes:
-   git commit -m "Add: your feature description"
-6. Push your branch and open a pull request.
-For substantial changes, describe the problem being solved, the proposed implementation, and any new environment variables or external services required.
-Acknowledgements
-- Lovable for the original project development workflow.
-- Supabase for backend services, authentication, and database capabilities.
-- The open-source React, TanStack, Tailwind CSS, Radix UI, and Recharts communities.
-License
-No license is specified in the repository at the time this README was prepared. Unless a license is added, the project should not be assumed to be available for unrestricted reuse, redistribution, or commercial use.
+2. Create a new feature branch.
+
+```bash
+git checkout -b feature/your-feature-name
+```
+
+3. Make your changes.
+4. Add or update tests where appropriate.
+5. Commit your changes.
+
+```bash
+git commit -m "Add: your feature description"
+```
+
+6. Push your branch.
+
+```bash
+git push origin feature/your-feature-name
+```
+
+7. Open a Pull Request.
+
+---
+
+# 🙌 Acknowledgements
+
+Special thanks to:
+
+- [Lovable](https://lovable.dev/) – Original project development workflow.
+- [Supabase](https://supabase.com/) – Backend, authentication, and database services.
+- [React](https://react.dev/) – Frontend development.
+- [TanStack](https://tanstack.com/) – Application framework and routing.
+- [Tailwind CSS](https://tailwindcss.com/) – Styling.
+- [Radix UI](https://www.radix-ui.com/) – UI components.
+- [Recharts](https://recharts.org/) – Data visualization.
+
+---
+
+# 📄 License
+
+No license has currently been specified for this repository.
+
+Unless a license is added, all rights remain with the respective copyright holder. Please contact the project owner before redistributing or using the project commercially.
+
+---
+
+<p align="center">
+  <b>🌱 AgriPulse – Smart Farming. Smarter Future.</b>
+  <br/>
+  Empowering Agriculture Through Technology and Innovation.
+</p>
